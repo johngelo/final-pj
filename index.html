@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLE. — Sneaker Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#">SOLE<span>.</span></a>
+    <nav>
+      <a href="#">Collection</a>
+      <a href="#">Materials</a>
+      <a href="#">Collabs</a>
+      <a href="#">Shop</a>
+    </nav>
+    <button class="cta">Shop now</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="bg" id="bg"></div>
+    <h1 class="giant" id="giant"></h1>
+    <div class="floaters" id="floaters"></div>
+    <div class="shoe-wrap" id="shoeWrap"><div class="shoe" id="shoe"></div></div>
+    <div class="info">
+      <h2 id="name"></h2>
+      <p id="tagline"></p>
+    </div>
+    <div class="dots" id="dots"></div>
+    <button class="arrow prev" id="prev" aria-label="Previous">&larr;</button>
+    <button class="arrow next" id="next" aria-label="Next">&rarr;</button>
+    <div class="counter">
+      <span id="count">01</span> / <span id="total">04</span>
+      <div class="bars" id="bars"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
