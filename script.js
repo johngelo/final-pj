@@ -171,6 +171,5 @@ let timer = setInterval(() => go(1), 6000);
 stage.addEventListener("mouseenter", () => clearInterval(timer));
 stage.addEventListener("mouseleave", () => (timer = setInterval(() => go(1), 6000)));
 
-/* init */
 setBackground(SLIDES[0]);
 renderContent();
