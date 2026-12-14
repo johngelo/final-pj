@@ -18,7 +18,6 @@ function shoeSVG(c) {
   </svg>`;
 }
 
-/* floating accessories (generic shapes) */
 const ACCESSORIES = {
   lace:  c => `<svg viewBox="0 0 100 60"><path d="M10 40 C10 5 45 5 50 30 C55 55 90 55 90 20" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/></svg>`,
   badge: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c}"/><text x="50" y="62" font-size="38" font-weight="800" fill="#111" text-anchor="middle" font-family="sans-serif">S.</text></svg>`,
@@ -28,7 +27,7 @@ const ACCESSORIES = {
   bolt:  c => `<svg viewBox="0 0 100 100"><path d="M58 4 L22 56 H46 L38 96 L80 40 H54Z" fill="${c}"/></svg>`
 };
 
-/* ---------- slides ---------- */
+
 const SLIDES = [
   { word: "Apex", name: "Apex High Crimson", tagline: "A court classic, rebuilt with a cushioned heel.",
     bg: ["#d1163a", "#52061a"],
@@ -71,7 +70,7 @@ const SLIDES = [
       { t: "badge", c: "#c8203a", x: 7,  y: 66, r: 0 } ] }
 ];
 
-/* ---------- DOM ---------- */
+
 const $ = id => document.getElementById(id);
 const stage = $("stage"), giant = $("giant"), shoeWrap = $("shoeWrap"),
       shoe = $("shoe"), floaters = $("floaters"), nameEl = $("name"), tagEl = $("tagline"),
@@ -82,7 +81,7 @@ const DURATION = 900;
 $("total").textContent = String(SLIDES.length).padStart(2, "0");
 SLIDES.forEach(() => barsEl.appendChild(document.createElement("i")));
 
-/* ---------- render ---------- */
+
 function renderContent() {
   const s = SLIDES[index];
   giant.textContent = s.word;
@@ -112,7 +111,7 @@ function setBackground(s) {
   document.documentElement.style.setProperty("--bg2", s.bg[1]);
 }
 
-/* ---------- navigation ---------- */
+
 function go(dir) {
   if (busy) return;
   busy = true;
@@ -128,7 +127,7 @@ function go(dir) {
     index = next; colorway = 0;
     setBackground(SLIDES[index]);
     renderContent();
-    // park new shoe on the opposite side without animation, then glide in
+
     shoeWrap.classList.add("no-anim", enter);
     shoeWrap.classList.remove(exit);
     void shoeWrap.offsetWidth;
@@ -150,7 +149,7 @@ addEventListener("wheel", e => {
   go(e.deltaY + e.deltaX > 0 ? 1 : -1);
 }, { passive: true });
 
-/* swipe / drag */
+
 let startX = null;
 stage.addEventListener("pointerdown", e => (startX = e.clientX));
 addEventListener("pointerup", e => {
@@ -159,7 +158,7 @@ addEventListener("pointerup", e => {
   if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
 });
 
-/* mouse parallax */
+
 stage.addEventListener("mousemove", e => {
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   shoe.style.transform = `translate(${x * 24}px, ${y * 18}px) rotate(${x * 5}deg)`;
@@ -167,7 +166,7 @@ stage.addEventListener("mousemove", e => {
   giant.style.marginLeft = `${x * -20}px`;
 });
 
-/* autoplay (pauses on hover) */
+
 let timer = setInterval(() => go(1), 6000);
 stage.addEventListener("mouseenter", () => clearInterval(timer));
 stage.addEventListener("mouseleave", () => (timer = setInterval(() => go(1), 6000)));
